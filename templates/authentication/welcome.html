@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+        body{
+            background: linear-gradient(135deg, #71b7e6, #9b59b6);
+        }
+
+        .banner {
+            width: 100%;
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .navbar {
+            width: 85%;
+            margin: auto;
+            padding: 35px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo {
+            width: 120px;
+            cursor: pointer;
+        }
+
+        .navbar ul li {
+            list-style: none;
+            display: inline-block;
+            margin: 0 20px;
+        }
+
+        .navbar ul li a {
+            text-decoration: none;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .navbar ul li::after {
+            content: '';
+            height: 3px;
+            width: 0;
+            background: #009688;
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            transition: 0.5s;
+        }
+
+        .navbar ul li::hover::after {
+            width: 100%;
+        }
+
+        .content {
+            width: 100%;
+            position: absolute;
+            top: 80%;
+            transform: translateY(-50%);
+            text-align: center;
+            color: #fff;
+            right: -21%;
+        }
+
+        .btn {
+            transition: all 0.3s ease-in-out;
+            font-family: poppins;
+        }
+
+        .btn {
+            width: 150px;
+            height: 40px;
+            border-radius: 50px;
+            background-image: linear-gradient(135deg, #feb692 0%, #ea5455 100%);
+            box-shadow: 0 20px 30px -6px rgba(238, 103, 97, 0.5);
+            outline: none;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+
+        .btn:active {
+            opacity: 0.5;
+        }
+        .hello-part{
+            margin: auto;
+        }
+        .container {
+            width: 400px;
+            height: 200px;
+            background-color: white;
+            margin: 50px auto;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 20px transparent;
+            border-radius: 10px;
+        }
+
+        .gradient-shadow {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(135deg, #71b7e6, #9b59b6);
+            z-index: -1;
+            border-radius: 10px;
+        }
+
+        /* Center content within the container */
+        .content1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Gradient Shadow Overlay -->
+        <div class="gradient-shadow"></div>
+
+        <!-- Content -->
+        <div class="content1">
+            <h2>Hello {{ user.first_name }}</h2>
+        </div>
+    </div>
+        <div class="content">
+            <div>
+                <button type="button" class="btn"><a style="text-decoration: none;color: white;" href="/survey" >TEST ANALYSIS</a></button>
+                <button type="button " class="btn" ><a style="text-decoration: none;color: white;"
+                    href="/signout">SignOut</a></button>
+                <button type="button " class="btn" ><a style="text-decoration: none;color: white;"
+                        href="/blog">Blogs</a></button>
+            </div>
+        </div>
+</body>
+
+</html>

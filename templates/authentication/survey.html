@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mental Stress Detection</title>
+    <style>
+        body {
+            background-color: #f4f4f4;
+            margin: 0;
+            font-family: Georgia, serif;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        form {
+            background-color: #fff;
+            margin: 0 auto;
+            max-width: 600px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        p.question {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        p.question:hover {
+            background-color: #f0f0f0;
+        }
+
+        p.question label {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        p.answer {
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        input[type="radio"] {
+            margin-right: 5px;
+        }
+
+        input[type="submit"] {
+            margin: 20px 0 10px;
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 18px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<h1>Mental Stress Detection</h1>
+<form action="{% url 'result' %}" method="post">
+    {% csrf_token %}
+    <p class="question">
+        <label for="y">All the information collected through this form will remain completely anonymous.
+            Are you permitting us to use your data anonymously for detecting your mental stress level?</label>
+        <p class="answer">
+            <input type="radio" required name="y" value="Yes"> Yes
+            <input type="radio" required name="y" value="No"> No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">Gender</label>
+        <p class="answer">
+            <input type="radio" required name="g" value="Male"> Male
+            <input type="radio" required name="g" value="Female"> Female
+            <input type="radio" required name="g" value="Prefer not to say"> Prefer no to say
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">Age</label>
+        <p class="answer">
+            <input type="radio" required name="a" value="Less than 18"> Less than 18
+            <input type="radio" required name="a" value="18-30"> 18-30 
+            <input type="radio" required name="a" value="More than 30"> More than 30 
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">1. Do you feel down for the last two weeks?</label>
+        <p class="answer">
+            <input type="radio" required name="A" value="Yes">Yes
+            <input type="radio" required name="A" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">2. Do you feel unmotivated and little interest while working?</label>
+        <p class="answer">
+            <input type="radio" required name="B" value="Yes">Yes
+            <input type="radio" required name="B" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">3. Do you feel lonely?</label>
+        <p class="answer">
+            <input type="radio" required name="C" value="Yes">Yes
+            <input type="radio" required name="C" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">4. Do you feel guilty for any reason?</label>
+        <p class="answer">
+            <input type="radio" required name="D" value="Yes">Yes
+            <input type="radio" required name="D" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">5. Have you been suffering from insomnia for a long time?</label>
+        <p class="answer">
+            <input type="radio" required name="E" value="Yes">Yes
+            <input type="radio" required name="E" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">6. Have you ever thought or tried to commit suicide?</label>
+        <p class="answer">
+            <input type="radio" required name="F" value="Yes">Yes
+            <input type="radio" required name="F" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">7. Do you have a bad relationship with your family members?</label>
+        <p class="answer">
+            <input type="radio" required name="G" value="Yes">Yes
+            <input type="radio" required name="G" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">8. Do you feel financially insecure?</label>
+        <p class="answer">
+            <input type="radio" required name="H" value="Yes">Yes
+            <input type="radio" required name="H" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">9. Do you have bad relationship with your classmate and teacher?</label>
+        <p class="answer">
+            <input type="radio" required name="I" value="Yes">Yes
+            <input type="radio" required name="I" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">10. Are you a victim of ragging in your educational life?</label>
+        <p class="answer">
+            <input type="radio" required name="J" value="Yes">Yes
+            <input type="radio" required name="J" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">11. Are you facing uncertainty about your career?</label>
+        <p class="answer">
+            <input type="radio" required name="K" value="Yes">Yes
+            <input type="radio" required name="K" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">12. Do you feel confused while taking a decision in any situation?</label>
+        <p class="answer">
+            <input type="radio" required name="L" value="Yes">Yes
+            <input type="radio" required name="L" value="Sometimes">Sometimes
+            <input type="radio" required name="L" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">13. Are you facing problems with inattention or forgetfulness?</label>
+        <p class="answer">
+            <input type="radio" required name="M" value="Yes">Yes
+            
+            <input type="radio" required name="M" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">14. Do you feel insecure in your family?</label>
+        <p class="answer">
+            <input type="radio" required name="N" value="Yes">Yes
+            <input type="radio" required name="N" value="Sometimes">Sometimes
+            <input type="radio" required name="N" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">15. Do you feel unhappy with your educational life?</label>
+        <p class="answer">
+            <input type="radio" required name="O" value="Yes">Yes
+            <input type="radio" required name="O" value="Sometimes">Sometimes
+            <input type="radio" required name="O" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">16. Do you feel hopeless or disappointed?</label>
+        <p class="answer">
+            <input type="radio" required name="P" value="Yes">Yes
+            <input type="radio" required name="P" value="Sometimes">Sometimes
+            <input type="radio" required name="P" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">17. Have you ever been affected by Corona?</label>
+        <p class="answer">
+            <input type="radio" required name="Q" value="Yes">Yes
+            <input type="radio" required name="Q" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">18. Has any member of your family ever been infected by Corona?</label>
+        <p class="answer">
+            <input type="radio" required name="R" value="Yes">Yes
+            <input type="radio" required name="R" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">19. Has any member of your family died of Corona?</label>
+        <p class="answer">
+            <input type="radio" required name="S" value="Yes">Yes
+            <input type="radio" required name="S" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">20. Have you ever been fired from job because of Corona?</label>
+        <p class="answer">
+            <input type="radio" required name="T" value="Yes">Yes
+            <input type="radio" required name="T" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">21. Have you ever had a financial crisis during or after Corona?</label>
+        <p class="answer">
+            <input type="radio" required name="U" value="Yes">Yes
+            <input type="radio" required name="U" value="No">No
+        </p>
+    </p>
+    <p class="question">
+        <label for="y">22. Did Corona interrupt your studies?</label>
+        <p class="answer">
+            <input type="radio" required name="V" value="Yes">Yes
+            <input type="radio" required name="V" value="No">No
+        </p>
+    </p>
+    <!-- Add more questions here... -->
+    <!-- Add more questions here... -->
+    <p><input type="submit" value="Submit"></p>
+</form>
+</body>
+</html>

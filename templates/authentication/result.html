@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mental Stress Detection</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px;
+            padding: 20px;
+        }
+        .result-box {
+            background-color: #fff;
+            border: 2px solid #000;
+            text-align: center;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            width: 80%;
+        }
+        .result-text {
+            font-family: 'Oswald', sans-serif;
+            font-family: 'Quintessential', cursive;
+            font-size: 24px;
+            color: #333;
+            margin: 0;
+        }
+        .info {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+        }
+        .info-box {
+            width: 32%; /* Adjusted width */
+            padding: 30px; /* Adjusted padding */
+            border: 2px solid #000;
+            text-align: left;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+        }
+        .info-text {
+            font-family: 'Oswald', sans-serif;
+            font-family: 'Quintessential', cursive;
+            font-size: 18px;
+            color: #333;
+            margin: 0;
+        }
+        .center {
+            text-align: center;
+        }
+        a {
+            text-decoration: none;
+            color: #007BFF;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="result-box">
+        <h2 class="result-text">You are detected as {{ ans }}</h2>
+    </div>
+</div>
+<div class="container">
+    <div class="info un">
+        <div class="info-box">
+            <h4 class="info-text">If you find yourself Unstressed:</h4>
+            <ul>
+                <li>Congratulations! Keep it up.</li>
+                <li>Try to stay stress-free as always.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="info mild">
+        <div class="info-box">
+            <h4 class="info-text">If you find yourself Mild stressed:</h4>
+            <ul>
+                <li>It is slightly worrying about you.</li>
+                <li>Do things that give you pleasure.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="info st">
+        <div class="info-box">
+            <h4 class="info-text">If you find yourself Stressed:</h4>
+            <ul>
+                <li>This is not good news.</li>
+                <li>Try to contact a psychiatrist.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="center">
+    <p><a href="{% url 'home' %}">Go to Home</a></p>
+</div>
+</body>
+</html>
